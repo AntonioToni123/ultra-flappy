@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://mluvwtr2s73k"]
+
+[ext_resource type="Script" uid="uid://bulmg6pr5uk8l" path="res://Cloud.gd" id="1_arwry"]
+[ext_resource type="Texture2D" uid="uid://83huvawvsu5l" path="res://PNGs/Nuvens/cloud.png" id="1_hpqqc"]
+
+[node name="Node2D" type="Node2D" unique_id=1855511499]
+script = ExtResource("1_arwry")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=685225833]
+position = Vector2(320, 23)
+texture = ExtResource("1_hpqqc")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=182095164]
+position = Vector2(957, 23)
+texture = ExtResource("1_hpqqc")
+flip_h = true

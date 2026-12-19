@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bxsyud03411ep"]
+
+[ext_resource type="Script" uid="uid://cab7yakvlch27" path="res://canos.gd" id="1_pd81a"]
+[ext_resource type="Texture2D" uid="uid://e13xs2nprsim" path="res://PNGs/Nuvens/Cano.png" id="2_r3nqc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rhws"]
+size = Vector2(54, 323)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbnc3"]
+size = Vector2(62, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvuvv"]
+size = Vector2(47, 305)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ibvis"]
+size = Vector2(69, 108)
+
+[node name="Node2D" type="Node2D" unique_id=1076383857]
+position = Vector2(0, 322)
+script = ExtResource("1_pd81a")
+
+[node name="Cano1" type="Area2D" parent="." unique_id=1946584943 groups=["DamageAreas"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="Cano1" unique_id=283118474]
+texture = ExtResource("2_r3nqc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cano1" unique_id=768987705]
+position = Vector2(0, 24.5)
+shape = SubResource("RectangleShape2D_5rhws")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Cano1" unique_id=39138926]
+position = Vector2(0, -140)
+shape = SubResource("RectangleShape2D_tbnc3")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1617963439]
+position = Vector2(1.2505552e-12, -398)
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1645703725]
+position = Vector2(0.5, 1.5)
+shape = SubResource("RectangleShape2D_uvuvv")
+
+[node name="AnimatableBody2D2" type="AnimatableBody2D" parent="." unique_id=186577734]
+position = Vector2(5.684342e-13, 0)
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D2" unique_id=1684500755]
+position = Vector2(0.5, 1.5)
+shape = SubResource("RectangleShape2D_uvuvv")
+
+[node name="Cano2" type="Area2D" parent="." unique_id=1840852087 groups=["DamageAreas"]]
+position = Vector2(0, -388)
+rotation = 3.1415925
+
+[node name="Sprite2D" type="Sprite2D" parent="Cano2" unique_id=582479344]
+texture = ExtResource("2_r3nqc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cano2" unique_id=1573262932]
+position = Vector2(0, 24.5)
+shape = SubResource("RectangleShape2D_5rhws")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Cano2" unique_id=802196999]
+position = Vector2(0, -140)
+shape = SubResource("RectangleShape2D_tbnc3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=792740642 groups=["RecompensesAreas"]]
+position = Vector2(9, -218)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1080697273]
+position = Vector2(8.5, 8)
+shape = SubResource("RectangleShape2D_ibvis")

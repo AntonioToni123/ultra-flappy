@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dyv0agaedrhes"]
+
+[ext_resource type="Texture2D" uid="uid://dt5w1yaogxi75" path="res://PNGs/Star.png" id="1_q6i8r"]
+[ext_resource type="Script" uid="uid://b8u5feuqne61m" path="res://nuvens.gd" id="2_8yj3w"]
+
+[node name="Sprite2D" type="Sprite2D" unique_id=1971825869]
+process_mode = 3
+z_index = -2
+texture = ExtResource("1_q6i8r")
+script = ExtResource("2_8yj3w")

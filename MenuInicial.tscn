@@ -1,0 +1,258 @@
+[gd_scene format=3 uid="uid://d2oycmwhi0146"]
+
+[ext_resource type="Texture2D" uid="uid://dcevqvadep7bk" path="res://PNGs/BackGround.png" id="2_8voj8"]
+[ext_resource type="Script" uid="uid://06m3irfgjv0e" path="res://MenuControl.gd" id="4_ivqeq"]
+[ext_resource type="FontFile" uid="uid://16x5e80bk6x7" path="res://flappy-bird-font.otf" id="5_rmur8"]
+[ext_resource type="FontFile" uid="uid://ddh6842qgwrrg" path="res://FlappybirdyRegular-KaBW.ttf" id="6_q8m4c"]
+[ext_resource type="PackedScene" uid="uid://dyv0agaedrhes" path="res://Stars.tscn" id="7_5nio1"]
+
+[sub_resource type="Animation" id="Animation_2dwj2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.8460439, 0.84604394, 0.8460439, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_o2sjp"]
+resource_name = "new_animation"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.53333336, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.4403357, 0.44033572, 0.4403357, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ky5qs"]
+_data = {
+&"RESET": SubResource("Animation_2dwj2"),
+&"new_animation": SubResource("Animation_o2sjp")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_djenv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ibyq2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ivqeq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8voj8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3j8u1"]
+
+[node name="Node2D" type="Node2D" unique_id=1821672356]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1993898025]
+physics_interpolation_mode = 0
+z_index = -2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 640.0
+offset_bottom = 320.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8voj8")
+
+[node name="Control" type="Control" parent="." unique_id=532399178 node_paths=PackedStringArray("LabelHighPoints", "ButtonPlay")]
+process_mode = 3
+physics_interpolation_mode = 0
+z_index = 1
+layout_mode = 3
+anchor_top = -0.7
+anchor_bottom = -0.44
+offset_right = 640.0
+offset_bottom = 320.0
+scale = Vector2(0.99999994, 0.99999994)
+script = ExtResource("4_ivqeq")
+LabelHighPoints = NodePath("Label2")
+ButtonPlay = NodePath("Button")
+
+[node name="Label2" type="Label" parent="Control" unique_id=1489704912]
+physics_interpolation_mode = 0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.99997
+offset_top = -106.99999
+offset_right = 28.00003
+offset_bottom = -40.999992
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8460439, 0.84604394, 0.8460439, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
+theme_override_fonts/font = ExtResource("5_rmur8")
+theme_override_font_sizes/font_size = 66
+text = "ERRO AO CARREGAR"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/Label2" unique_id=1841604439]
+libraries/ = SubResource("AnimationLibrary_ky5qs")
+autoplay = &"new_animation"
+
+[node name="Label3" type="Label" parent="Control" unique_id=269799366]
+physics_interpolation_mode = 0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -103.0
+offset_right = 103.0
+offset_bottom = 49.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.8460439, 0.84604394, 0.8460439, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
+theme_override_fonts/font = ExtResource("6_q8m4c")
+theme_override_font_sizes/font_size = 66
+text = "Hight Points"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/Label3" unique_id=939450825]
+libraries/ = SubResource("AnimationLibrary_ky5qs")
+autoplay = &"new_animation"
+
+[node name="Sprite2D" parent="Control" unique_id=1971825869 instance=ExtResource("7_5nio1")]
+z_index = 0
+position = Vector2(-2, -2)
+script = null
+
+[node name="Sprite2D" parent="Control/Sprite2D" unique_id=1250317361 instance=ExtResource("7_5nio1")]
+physics_interpolation_mode = 2
+z_index = 0
+position = Vector2(24, 304)
+script = null
+
+[node name="Sprite2D2" parent="Control/Sprite2D" unique_id=1085261619 instance=ExtResource("7_5nio1")]
+position = Vector2(24, 304)
+
+[node name="Sprite2D3" parent="Control/Sprite2D" unique_id=322184523 instance=ExtResource("7_5nio1")]
+position = Vector2(140, 200)
+
+[node name="Sprite2D4" parent="Control/Sprite2D" unique_id=1036390890 instance=ExtResource("7_5nio1")]
+position = Vector2(55, 91)
+
+[node name="Sprite2D5" parent="Control/Sprite2D" unique_id=1682716010 instance=ExtResource("7_5nio1")]
+position = Vector2(517, 182)
+
+[node name="Sprite2D6" parent="Control/Sprite2D" unique_id=2083744401 instance=ExtResource("7_5nio1")]
+position = Vector2(363, 150)
+
+[node name="Sprite2D7" parent="Control/Sprite2D" unique_id=142082058 instance=ExtResource("7_5nio1")]
+position = Vector2(347, 288)
+
+[node name="Sprite2D8" parent="Control/Sprite2D" unique_id=1365205594 instance=ExtResource("7_5nio1")]
+position = Vector2(217, 231)
+
+[node name="Sprite2D9" parent="Control/Sprite2D" unique_id=1256657550 instance=ExtResource("7_5nio1")]
+position = Vector2(177, 297)
+
+[node name="Sprite2D10" parent="Control/Sprite2D" unique_id=589885843 instance=ExtResource("7_5nio1")]
+position = Vector2(598, 18)
+
+[node name="Sprite2D11" parent="Control/Sprite2D" unique_id=822985579 instance=ExtResource("7_5nio1")]
+position = Vector2(596, 44)
+
+[node name="Sprite2D12" parent="Control/Sprite2D" unique_id=538869925 instance=ExtResource("7_5nio1")]
+position = Vector2(574, 66)
+
+[node name="Sprite2D13" parent="Control/Sprite2D" unique_id=15951956 instance=ExtResource("7_5nio1")]
+position = Vector2(501, 37)
+
+[node name="Sprite2D14" parent="Control/Sprite2D" unique_id=1570393191 instance=ExtResource("7_5nio1")]
+position = Vector2(512.5, 103)
+scale = Vector2(0.4999981, 1)
+
+[node name="Sprite2D15" parent="Control/Sprite2D" unique_id=1451404896 instance=ExtResource("7_5nio1")]
+position = Vector2(602, 195)
+
+[node name="Sprite2D16" parent="Control/Sprite2D" unique_id=1580924754 instance=ExtResource("7_5nio1")]
+position = Vector2(502, 243)
+
+[node name="Sprite2D17" parent="Control/Sprite2D" unique_id=793074424 instance=ExtResource("7_5nio1")]
+position = Vector2(601, 298)
+
+[node name="Sprite2D18" parent="Control/Sprite2D" unique_id=2118877206 instance=ExtResource("7_5nio1")]
+position = Vector2(339, 200)
+
+[node name="Sprite2D19" parent="Control/Sprite2D" unique_id=2077340415 instance=ExtResource("7_5nio1")]
+position = Vector2(256, 154)
+
+[node name="Sprite2D20" parent="Control/Sprite2D" unique_id=1921240074 instance=ExtResource("7_5nio1")]
+position = Vector2(138, 78)
+
+[node name="Sprite2D21" parent="Control/Sprite2D" unique_id=148741961 instance=ExtResource("7_5nio1")]
+position = Vector2(54, 22)
+
+[node name="Sprite2D22" parent="Control/Sprite2D" unique_id=1215472393 instance=ExtResource("7_5nio1")]
+position = Vector2(68, 161)
+
+[node name="Sprite2D23" parent="Control/Sprite2D" unique_id=305261480 instance=ExtResource("7_5nio1")]
+position = Vector2(193, 124)
+
+[node name="Sprite2D24" parent="Control/Sprite2D" unique_id=177957983 instance=ExtResource("7_5nio1")]
+position = Vector2(259, 11)
+
+[node name="Sprite2D25" parent="Control/Sprite2D" unique_id=699601898 instance=ExtResource("7_5nio1")]
+position = Vector2(317, 109)
+
+[node name="Sprite2D26" parent="Control/Sprite2D" unique_id=685133757 instance=ExtResource("7_5nio1")]
+position = Vector2(380, 17)
+
+[node name="Sprite2D27" parent="Control/Sprite2D" unique_id=1314118214 instance=ExtResource("7_5nio1")]
+position = Vector2(451, 149)
+
+[node name="Sprite2D28" parent="Control/Sprite2D" unique_id=1369002344 instance=ExtResource("7_5nio1")]
+position = Vector2(389, 83)
+
+[node name="Sprite2D29" parent="Control/Sprite2D" unique_id=473016868 instance=ExtResource("7_5nio1")]
+position = Vector2(287, 71)
+
+[node name="Sprite2D30" parent="Control/Sprite2D" unique_id=851389350 instance=ExtResource("7_5nio1")]
+position = Vector2(285, 86)
+
+[node name="Sprite2D31" parent="Control/Sprite2D" unique_id=1731343035 instance=ExtResource("7_5nio1")]
+position = Vector2(287, 48)
+
+[node name="Sprite2D32" parent="Control/Sprite2D" unique_id=241935539 instance=ExtResource("7_5nio1")]
+z_index = 0
+position = Vector2(1.9999999, 1.9999999)
+scale = Vector2(0.99999994, 0.99999994)
+script = null
+
+[node name="Button" type="Button" parent="Control" unique_id=720548485]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -28.5
+offset_right = 42.0
+offset_bottom = 28.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.28243172, 0.99437696, 0, 1)
+theme_override_fonts/font = ExtResource("6_q8m4c")
+theme_override_font_sizes/font_size = 66
+theme_override_styles/normal = SubResource("StyleBoxEmpty_djenv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ibyq2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ivqeq")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_8voj8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3j8u1")
+text = "PLAY
+"

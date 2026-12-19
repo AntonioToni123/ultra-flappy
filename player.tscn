@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bv2rpnui2u8a3"]
+
+[ext_resource type="Script" uid="uid://cw5j0j38phb77" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://bkgw7f4t834p3" path="res://PNGs/PlayerFlapp2.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://dm1tmlyf82sqb" path="res://PNGs/PlayerFlapp1.png" id="3_hqtel"]
+[ext_resource type="AudioStream" uid="uid://c0ybkxkb77t6q" path="res://Sounds/Jump.wav" id="4_hqtel"]
+[ext_resource type="AudioStream" uid="uid://c6wmx1l2y33ch" path="res://Sounds/Defeat.wav" id="5_sweqy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5rhws"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i3pqv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_hqtel")
+}],
+"loop": 1,
+"name": &"default2",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uvuvv"]
+radius = 6.3245554
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5rhws"]
+radius = 8.0
+height = 16.0
+
+[node name="Player" type="CharacterBody2D" unique_id=2136761990 node_paths=PackedStringArray("_AnimatedSprite2D", "_Area2D")]
+script = ExtResource("1_4flbx")
+_AnimatedSprite2D = NodePath("AnimatedSprite2D")
+_Area2D = NodePath("Area2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=935444758]
+sprite_frames = SubResource("SpriteFrames_5rhws")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=42978755]
+position = Vector2(-2, -2)
+shape = SubResource("CircleShape2D_uvuvv")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1964408079]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1748636771]
+position = Vector2(-2, -2)
+shape = SubResource("CapsuleShape2D_5rhws")
+
+[node name="Jump" type="AudioStreamPlayer2D" parent="." unique_id=68216812]
+stream = ExtResource("4_hqtel")
+
+[node name="Defeat" type="AudioStreamPlayer2D" parent="." unique_id=1206147734]
+stream = ExtResource("5_sweqy")

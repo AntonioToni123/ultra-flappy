@@ -1,0 +1,45 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Ultra Flappy"
+run/main_scene="uid://cbfwmll5d48im"
+config/features=PackedStringArray("4.7", "C#", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Save="*uid://g40w68kkbs5s"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=320
+window/stretch/mode="viewport"
+
+[dotnet]
+
+project/assembly_name="Ultra Flappy"
+
+[global_group]
+
+DamageAreas=""
+RecompensesAreas=""
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

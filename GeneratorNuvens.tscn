@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://083i70fncwke"]
+
+[ext_resource type="Script" uid="uid://d24tawtlkryxg" path="res://GeranetorNuvens.gd" id="1_tvykd"]
+[ext_resource type="PackedScene" uid="uid://dyv0agaedrhes" path="res://Stars.tscn" id="2_d05fo"]
+[ext_resource type="Texture2D" uid="uid://dcevqvadep7bk" path="res://PNGs/BackGround.png" id="2_s1bh7"]
+
+[node name="Area2D" type="Area2D" unique_id=1014496487]
+script = ExtResource("1_tvykd")
+Nuven = ExtResource("2_d05fo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1991215774]
+scale = Vector2(-0.039990306, -0.039990306)
+texture = ExtResource("2_s1bh7")
